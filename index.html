@@ -1,10 +1,71 @@
 <!doctype html>
-<html>
-    <head>
-        <link rel="stylesheet" href="index.css">
-    </head>
-    <body>
-        <!-- Your HTML here -->
-        <script src="index.js" type="module"></script>
-    </body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PollyGlot</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="header-inner">
+          <span class="logo-icon">🦜</span>
+          <div class="header-text">
+            <h1 class="logo-name">PollyGlot</h1>
+            <p class="tagline">Perfect Translation Every Time</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <!-- Input View -->
+        <div class="card" id="input-view">
+          <label class="field-label">Text to translate ⚡</label>
+          <textarea
+            id="source-text"
+            class="textarea"
+            placeholder="How are you?"
+            rows="4"
+          ></textarea>
+
+          <label class="field-label">Select language ⚡</label>
+          <div class="language-group">
+            <label class="language-option">
+              <input type="radio" name="language" value="French" />
+              <span>French 🇫🇷</span>
+            </label>
+            <label class="language-option">
+              <input type="radio" name="language" value="Spanish" />
+              <span>Spanish 🇪🇸</span>
+            </label>
+            <label class="language-option">
+              <input type="radio" name="language" value="Japanese" />
+              <span>Japanese 🇯🇵</span>
+            </label>
+            <label class="language-option">
+              <input type="radio" name="language" value="Arabic" />
+              <span>Arabic 🇸🇦</span>
+            </label>
+          </div>
+
+          <p class="error-msg" id="error-msg"></p>
+          <button class="btn" id="translate-btn">Translate</button>
+        </div>
+
+        <!-- Result View -->
+        <div class="card hidden" id="result-view">
+          <label class="field-label">Original text ⚡</label>
+          <div class="text-block" id="original-text"></div>
+
+          <label class="field-label">Your translation ⚡</label>
+          <div class="text-block" id="translated-text"></div>
+
+          <button class="btn" id="start-over-btn">Start Over</button>
+        </div>
+      </main>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
 </html>
