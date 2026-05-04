@@ -1,15 +1,53 @@
-const inputView = document.getElementById('input-view')
-const resultView = document.getElementById('result-view')
+const messagesEl = document.getElementById('messages')
 const sourceTextEl = document.getElementById('source-text')
 const translateBtn = document.getElementById('translate-btn')
-const startOverBtn = document.getElementById('start-over-btn')
-const originalTextEl = document.getElementById('original-text')
-const translatedTextEl = document.getElementById('translated-text')
 const errorMsg = document.getElementById('error-msg')
+
+function appendMessage(text, dir, type) {
+  const wrapper = document.createElement('div')
+  wrapper.className = `message ${type}`
+
+  if (type === 'bot-message') {
+    const icon = document.createElement('span')
+    icon.className = 'bot-icon'
+    icon.textContent = '🦜'
+    wrapper.appendChild(icon)
+  }
+
+  const bubble = document.createElement('div')
+  bubble.className = 'bubble'
+  bubble.textContent = text
+  if (dir) bubble.dir = dir
+  wrapper.appendChild(bubble)
+
+  messagesEl.appendChild(wrapper)
+  messagesEl.scrollTop = messagesEl.scrollHeight
+}
+
+function appendTyping() {
+  const wrapper = document.createElement('div')
+  wrapper.className = 'message bot-message'
+  wrapper.id = 'typing-indicator'
+
+  const icon = document.createElement('span')
+  icon.className = 'bot-icon'
+  icon.textContent = '🦜'
+  wrapper.appendChild(icon)
+
+  const bubble = document.createElement('div')
+  bubble.className = 'bubble typing'
+  bubble.innerHTML = '<span></span><span></span><span></span>'
+  wrapper.appendChild(bubble)
+
+  messagesEl.appendChild(wrapper)
+  messagesEl.scrollTop = messagesEl.scrollHeight
+  return wrapper
+}
 
 translateBtn.addEventListener('click', async () => {
   const text = sourceTextEl.value.trim()
-  const language = document.querySelector('input[name="language"]:checked')?.value
+  const languageInput = document.querySelector('input[name="language"]:checked')
+  const language = languageInput?.value
 
   errorMsg.textContent = ''
 
@@ -22,8 +60,11 @@ translateBtn.addEventListener('click', async () => {
     return
   }
 
+  appendMessage(text, 'ltr', 'user-message')
+  sourceTextEl.value = ''
+
   translateBtn.disabled = true
-  translateBtn.textContent = 'Translating...'
+  const typingEl = appendTyping()
 
   const res = await fetch('/api/translate', {
     method: 'POST',
@@ -31,27 +72,23 @@ translateBtn.addEventListener('click', async () => {
     body: JSON.stringify({ text, language }),
   })
 
-  const data = await res.json()
-
+  typingEl.remove()
   translateBtn.disabled = false
-  translateBtn.textContent = 'Translate'
+
+  const data = await res.json()
 
   if (!res.ok) {
     errorMsg.textContent = data.error || 'Translation failed. Please try again.'
     return
   }
 
-  originalTextEl.textContent = text
-  translatedTextEl.textContent = data.translation
-  translatedTextEl.dir = language === 'Arabic' ? 'rtl' : 'ltr'
-  inputView.classList.add('hidden')
-  resultView.classList.remove('hidden')
+  const dir = language === 'Arabic' ? 'rtl' : 'ltr'
+  appendMessage(data.translation, dir, 'bot-message')
 })
 
-startOverBtn.addEventListener('click', () => {
-  sourceTextEl.value = ''
-  document.querySelectorAll('input[name="language"]').forEach(r => (r.checked = false))
-  errorMsg.textContent = ''
-  resultView.classList.add('hidden')
-  inputView.classList.remove('hidden')
+sourceTextEl.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault()
+    translateBtn.click()
+  }
 })

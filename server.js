@@ -26,13 +26,17 @@ app.post('/api/translate', async (req, res) => {
     messages: [
       {
         role: 'system',
-        content: `You are a translation expert. Translate the given text to ${language}. Respond with only the translated text, no explanations.`,
+        content: `You are a translation expert. Translate the given text to ${language}. 
+        For Arabic, Speak like a native Arabic speaker.
+        Respond with only the translated text, no explanations.`,
       },
       { role: 'user', content: text },
     ],
   })
 
-  res.json({ translation: completion.choices[0].message.content })
+  const translation = completion.choices[0].message.content;
+
+  res.json({ translation })
 })
 
 const serverUrl = process.env.SERVER_URL || `http://localhost:${process.env.PORT || 3000}`

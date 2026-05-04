@@ -18,50 +18,45 @@
         </div>
       </header>
 
-      <main class="main">
-        <!-- Input View -->
-        <div class="card" id="input-view">
-          <label class="field-label">Text to translate ⚡</label>
+      <main class="chat">
+        <div class="messages" id="messages">
+          <div class="welcome">
+            <p>👋 Hi! Type something below and I'll translate it for you.</p>
+          </div>
+        </div>
+
+        <div class="composer">
           <textarea
             id="source-text"
             class="textarea"
-            placeholder="How are you?"
-            rows="4"
+            placeholder="Type something to translate…"
+            rows="2"
           ></textarea>
 
-          <label class="field-label">Select language ⚡</label>
-          <div class="language-group">
-            <label class="language-option">
-              <input type="radio" name="language" value="French" />
-              <span>French 🇫🇷</span>
-            </label>
-            <label class="language-option">
-              <input type="radio" name="language" value="Spanish" />
-              <span>Spanish 🇪🇸</span>
-            </label>
-            <label class="language-option">
-              <input type="radio" name="language" value="Japanese" />
-              <span>Japanese 🇯🇵</span>
-            </label>
-            <label class="language-option">
-              <input type="radio" name="language" value="Arabic" />
-              <span>Arabic 🇸🇦</span>
-            </label>
+          <div class="composer-footer">
+            <div class="language-group">
+              <label class="language-option">
+                <input type="radio" name="language" value="French" />
+                <span>🇫🇷 French</span>
+              </label>
+              <label class="language-option">
+                <input type="radio" name="language" value="Spanish" />
+                <span>🇪🇸 Spanish</span>
+              </label>
+              <label class="language-option">
+                <input type="radio" name="language" value="Japanese" />
+                <span>🇯🇵 Japanese</span>
+              </label>
+              <label class="language-option">
+                <input type="radio" name="language" value="Arabic" />
+                <span>🇸🇦 Arabic</span>
+              </label>
+            </div>
+
+            <p class="error-msg" id="error-msg"></p>
+
+            <button class="btn" id="translate-btn">Translate ↑</button>
           </div>
-
-          <p class="error-msg" id="error-msg"></p>
-          <button class="btn" id="translate-btn">Translate</button>
-        </div>
-
-        <!-- Result View -->
-        <div class="card hidden" id="result-view">
-          <label class="field-label">Original text ⚡</label>
-          <div class="text-block" id="original-text"></div>
-
-          <label class="field-label">Your translation ⚡</label>
-          <div class="text-block" id="translated-text"></div>
-
-          <button class="btn" id="start-over-btn">Start Over</button>
         </div>
       </main>
     </div>
