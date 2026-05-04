@@ -13,51 +13,98 @@
           <span class="logo-icon">🦜</span>
           <div class="header-text">
             <h1 class="logo-name">PollyGlot</h1>
-            <p class="tagline">Perfect Translation Every Time</p>
+            <p class="tagline">Practice Languages Through Conversation</p>
           </div>
         </div>
       </header>
 
-      <main class="chat">
-        <div class="messages" id="messages">
-          <div class="welcome">
-            <p>👋 Hi! Type something below and I'll translate it for you.</p>
-          </div>
-        </div>
+      <main class="main">
 
-        <div class="composer">
-          <textarea
-            id="source-text"
-            class="textarea"
-            placeholder="Type something to translate…"
-            rows="2"
-          ></textarea>
+        <!-- Setup View -->
+        <div id="setup-view" class="setup-view">
+          <h2 class="setup-title">Let's practice a language!</h2>
+          <p class="setup-subtitle">Choose a language and topic to start a real conversation.</p>
 
-          <div class="composer-footer">
-            <div class="language-group">
-              <label class="language-option">
-                <input type="radio" name="language" value="French" />
+          <div class="setup-section">
+            <label class="field-label">Language</label>
+            <div class="pill-group">
+              <label class="pill-option">
+                <input type="radio" name="setup-language" value="French" />
                 <span>🇫🇷 French</span>
               </label>
-              <label class="language-option">
-                <input type="radio" name="language" value="Spanish" />
+              <label class="pill-option">
+                <input type="radio" name="setup-language" value="Spanish" />
                 <span>🇪🇸 Spanish</span>
               </label>
-              <label class="language-option">
-                <input type="radio" name="language" value="Japanese" />
+              <label class="pill-option">
+                <input type="radio" name="setup-language" value="Japanese" />
                 <span>🇯🇵 Japanese</span>
               </label>
-              <label class="language-option">
-                <input type="radio" name="language" value="Arabic" />
+              <label class="pill-option">
+                <input type="radio" name="setup-language" value="Arabic" />
                 <span>🇸🇦 Arabic</span>
               </label>
             </div>
+          </div>
 
-            <p class="error-msg" id="error-msg"></p>
+          <div class="setup-section">
+            <label class="field-label">Topic</label>
+            <div class="pill-group">
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="Ordering food at a restaurant" />
+                <span>🍽️ Ordering food</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="Shopping at a market" />
+                <span>🛒 At the market</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="A job interview" />
+                <span>💼 Job interview</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="Making new friends" />
+                <span>👋 Making friends</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="Asking for directions while traveling" />
+                <span>🗺️ Travel & directions</span>
+              </label>
+              <label class="pill-option">
+                <input type="radio" name="setup-topic" value="Talking about your daily routine" />
+                <span>☀️ Daily routine</span>
+              </label>
+            </div>
+          </div>
 
-            <button class="btn" id="translate-btn">Translate ↑</button>
+          <p class="error-msg" id="setup-error"></p>
+          <button class="btn" id="start-btn">Start Conversation →</button>
+        </div>
+
+        <!-- Chat View -->
+        <div id="chat-view" class="chat-view hidden">
+          <div class="context-bar">
+            <span class="context-label" id="context-label"></span>
+            <button class="change-btn" id="change-btn">Change topic</button>
+          </div>
+
+          <div class="messages" id="messages"></div>
+
+          <div class="composer">
+            <textarea
+              id="source-text"
+              class="textarea"
+              placeholder="Reply in the target language… (Enter to send)"
+              rows="2"
+            ></textarea>
+            <div class="composer-actions">
+              <button class="mic-btn" id="mic-btn" title="Speak your reply">🎤</button>
+              <p class="error-msg" id="error-msg"></p>
+              <button class="btn send-btn" id="send-btn">Send ↑</button>
+            </div>
           </div>
         </div>
+
       </main>
     </div>
 
