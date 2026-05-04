@@ -100,23 +100,27 @@ const TOPIC_LABELS = {
 let conversationHistory = []
 let currentLanguage = ''
 let currentTopic = ''
+let currentLevel = ''
 
 // --- Setup ---
 
 startBtn.addEventListener('click', async () => {
   const lang = document.querySelector('input[name="setup-language"]:checked')?.value
+  const level = document.querySelector('input[name="setup-level"]:checked')?.value
   const topic = document.querySelector('input[name="setup-topic"]:checked')?.value
 
   setupError.textContent = ''
   if (!lang) { setupError.textContent = 'Please choose a language.'; return }
+  if (!level) { setupError.textContent = 'Please choose your level.'; return }
   if (!topic) { setupError.textContent = 'Please choose a topic.'; return }
 
   currentLanguage = lang
+  currentLevel = level
   currentTopic = topic
   conversationHistory = []
   messagesEl.innerHTML = ''
   errorMsg.textContent = ''
-  contextLabel.textContent = `${lang} · ${TOPIC_LABELS[topic]}`
+  contextLabel.textContent = `${lang} · ${TOPIC_LABELS[topic]} · ${level}`
 
   setupView.classList.add('hidden')
   chatView.classList.remove('hidden')
@@ -179,6 +183,7 @@ async function callChat() {
       messages: conversationHistory,
       language: currentLanguage,
       topic: currentTopic,
+      level: currentLevel,
     }),
   })
 
