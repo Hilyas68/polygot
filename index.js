@@ -61,21 +61,55 @@ micBtn.addEventListener('click', () => {
 })
 
 // ── Text-to-speech ──
+// Curated high-quality OS voices per language. macOS users may need to
+// download these via System Settings → Accessibility → Spoken Content →
+// System Voice → Manage Voices (look for "Premium" / "Enhanced").
+const PREFERRED_VOICES = {
+  French: ['Thomas (Premium)', 'Amélie (Premium)', 'Audrey (Premium)', 'Thomas', 'Amélie', 'Audrey', 'Google français'],
+  Spanish: ['Mónica (Premium)', 'Paulina (Premium)', 'Jorge (Premium)', 'Mónica', 'Paulina', 'Jorge', 'Google español'],
+  Japanese: ['Kyoko (Premium)', 'Otoya (Premium)', 'Kyoko', 'Otoya', 'Google 日本語'],
+  Arabic: ['Majed (Premium)', 'Tarik (Premium)', 'Majed', 'Maged', 'Tarik', 'Google العربية'],
+}
+
+const RATE_BY_LEVEL = { Beginner: 0.82, Intermediate: 0.92, Advanced: 1.0 }
+
+function pickVoice(voices, lang) {
+  const preferred = PREFERRED_VOICES[currentLanguage] || []
+  for (const name of preferred) {
+    const v = voices.find(v => v.name === name)
+    if (v) return v
+  }
+  // Fallbacks: prefer non-default, local (downloaded) voices for the language.
+  const langMatches = voices.filter(v => v.lang === lang || v.lang.startsWith(lang.split('-')[0]))
+  return langMatches.find(v => v.localService && /premium|enhanced|neural/i.test(v.name))
+    || langMatches.find(v => v.localService)
+    || langMatches[0]
+    || null
+}
+
 function speak(text) {
   if (!window.speechSynthesis) return
   window.speechSynthesis.cancel()
 
-  const utterance = new SpeechSynthesisUtterance(text)
-  utterance.lang = LANG_CODES[currentLanguage] || 'en-US'
-  utterance.rate = 0.88
+  const lang = LANG_CODES[currentLanguage] || 'en-US'
+  const baseRate = RATE_BY_LEVEL[currentLevel] || 0.92
+
+  // Split on sentence boundaries so short pauses fall naturally between sentences.
+  const sentences = text.match(/[^.!?。！？]+[.!?。！？]?/g)?.map(s => s.trim()).filter(Boolean) || [text]
 
   const trySpeak = () => {
     const voices = window.speechSynthesis.getVoices()
-    const langPrefix = utterance.lang.split('-')[0]
-    utterance.voice = voices.find(v => v.lang === utterance.lang)
-      || voices.find(v => v.lang.startsWith(langPrefix))
-      || null
-    window.speechSynthesis.speak(utterance)
+    const voice = pickVoice(voices, lang)
+
+    sentences.forEach((sentence, i) => {
+      const u = new SpeechSynthesisUtterance(sentence)
+      u.lang = lang
+      u.voice = voice
+      // Tiny per-sentence variation in pitch/rate makes it feel less monotone.
+      u.rate = baseRate + (i % 2 === 0 ? 0 : 0.03)
+      u.pitch = 1 + (i % 2 === 0 ? 0.03 : -0.03)
+      window.speechSynthesis.speak(u)
+    })
   }
 
   if (window.speechSynthesis.getVoices().length > 0) {
@@ -89,12 +123,14 @@ function speak(text) {
 }
 
 const TOPIC_LABELS = {
+  'Meeting someone for the first time and introducing yourself': '🤝 Meet & greet',
   'Ordering food at a restaurant': '🍽️ Ordering food',
   'Shopping at a market': '🛒 At the market',
   'A job interview': '💼 Job interview',
   'Making new friends': '👋 Making friends',
   'Asking for directions while traveling': '🗺️ Travel & directions',
   'Talking about your daily routine': '☀️ Daily routine',
+  'Booking a hotel room': '🏨 Booking a hotel',
 }
 
 let conversationHistory = []
